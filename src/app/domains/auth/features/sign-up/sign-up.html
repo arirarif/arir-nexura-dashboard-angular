@@ -1,0 +1,221 @@
+<div class="flex flex-auto">
+  <div
+    class="flex flex-auto items-center justify-center bg-neutral-50 p-4 sm:p-12 dark:bg-neutral-950"
+  >
+    <div class="flex w-full max-w-80 flex-col sm:min-w-80">
+      <!-- Logo -->
+      <svg width="110" height="26" viewBox="0 0 120 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 14 L10 4 L16 14 L10 24 Z" fill="#60a5fa" opacity="0.9"/>
+        <path d="M10 4 L16 14 L10 18 Z" fill="#3b82f6"/>
+        <text x="22" y="20" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5" fill="currentColor">NEXORA</text>
+      </svg>
+
+      <!-- Title -->
+      <div class="leading-tight mt-8 text-4xl font-extrabold tracking-tight">
+        Sign up
+      </div>
+      <div class="mt-0.5 flex items-baseline font-medium">
+        <div class="text-neutral-500">Already have an account?</div>
+        <a
+          class="ml-1 underline"
+          routerLink="/auth/sign-in"
+        >
+          Sign in
+        </a>
+      </div>
+
+      <!-- Sign up form -->
+      <form
+        class="mt-8"
+        (submit)="signUp($event)"
+      >
+        <div class="flex flex-col gap-y-4">
+          <!-- Name field -->
+          <mat-form-field class="w-full">
+            <mat-label>Name</mat-label>
+            <input
+              id="name"
+              matInput
+              [formField]="signUpForm.name"
+            />
+            <mat-error>
+              @if (signUpForm.name().touched() && signUpForm.name().invalid()) {
+                @for (error of signUpForm.name().errors(); track error) {
+                  {{ error.message }}
+                }
+              }
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Company field -->
+          <mat-form-field class="w-full">
+            <mat-label>Company</mat-label>
+            <input
+              id="company"
+              matInput
+              [formField]="signUpForm.company"
+            />
+            <mat-error>
+              @if (
+                signUpForm.company().touched() && signUpForm.company().invalid()
+              ) {
+                @for (error of signUpForm.company().errors(); track error) {
+                  {{ error.message }}
+                }
+              }
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Email field -->
+          <mat-form-field class="w-full">
+            <mat-label>Email address</mat-label>
+            <input
+              id="email"
+              matInput
+              [formField]="signUpForm.email"
+            />
+            <mat-error>
+              @if (
+                signUpForm.email().touched() && signUpForm.email().invalid()
+              ) {
+                @for (error of signUpForm.email().errors(); track error) {
+                  {{ error.message }}
+                }
+              }
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Password field -->
+          <mat-form-field
+            appearance="fill"
+            class="w-full"
+          >
+            <mat-label>Password</mat-label>
+            <input
+              id="password"
+              matInput
+              type="password"
+              [formField]="signUpForm.password"
+              #passwordField
+            />
+            <button
+              matIconButton
+              type="button"
+              (click)="
+                passwordField.type === 'password'
+                  ? (passwordField.type = 'text')
+                  : (passwordField.type = 'password')
+              "
+              matSuffix
+            >
+              @if (passwordField.type === 'password') {
+                <mat-icon
+                  class="size-5"
+                  svgIcon="eye"
+                ></mat-icon>
+              }
+              @if (passwordField.type === 'text') {
+                <mat-icon
+                  class="size-5"
+                  svgIcon="eye-off"
+                ></mat-icon>
+              }
+            </button>
+            <mat-error>
+              @if (
+                signUpForm.password().touched() &&
+                signUpForm.password().invalid()
+              ) {
+                @for (error of signUpForm.password().errors(); track error) {
+                  {{ error.message }}
+                }
+              }
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- ToS and PP -->
+        <div class="mt-2 inline-flex w-full items-end">
+          <mat-checkbox class="-ml-2">
+            <span>I agree with</span>
+            <a
+              class="ml-1 underline"
+              [routerLink]="['./']"
+              >Terms
+            </a>
+            <span>and</span>
+            <a
+              class="ml-1 underline"
+              [routerLink]="['./']"
+              >Privacy Policy
+            </a>
+          </mat-checkbox>
+        </div>
+
+        <!-- Submit button -->
+        <button
+          type="submit"
+          matButton="filled"
+          class="mt-6 w-full"
+          [disabled]="signUpForm().invalid()"
+        >
+          Create my account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Branded panel -->
+  <div
+    class="relative hidden flex-auto items-center justify-center overflow-hidden border-l border-white/[0.06] bg-gradient-to-br from-[#080f22] via-[#0e1f45] to-[#0a1a3a] p-8 sm:px-12 md:flex"
+  >
+    <!-- Top glow -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent"></div>
+
+    <!-- Grid pattern -->
+    <!-- prettier-ignore -->
+    <svg class="absolute inset-0 h-full w-full opacity-[0.04]" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="signup-grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#signup-grid)"/>
+    </svg>
+
+    <!-- Radial glow blobs -->
+    <div class="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-blue-400/10 blur-3xl"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 w-full max-w-lg">
+      <!-- Eyebrow -->
+      <div class="mb-6 inline-flex items-center gap-x-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-blue-300">
+        <span class="size-1.5 rounded-full bg-blue-400"></span>
+        Free to get started
+      </div>
+
+      <div class="text-5xl font-extrabold leading-tight tracking-tight text-white">
+        Your workspace,<br />
+        <span class="bg-gradient-to-r from-blue-300 to-blue-500 bg-clip-text text-transparent">your rules.</span>
+      </div>
+      <div class="mt-6 text-lg leading-relaxed text-blue-100/50">
+        Set up your team in minutes. No credit card required. Start with the tools that matter and grow from there.
+      </div>
+
+      <!-- Feature list -->
+      <div class="mt-12 flex flex-col gap-y-4 border-t border-white/[0.08] pt-10">
+        @for (feat of [
+          { icon: '✦', label: 'Powerful analytics & reporting' },
+          { icon: '✦', label: 'Role-based access control' },
+          { icon: '✦', label: 'Real-time collaboration' }
+        ]; track feat.label) {
+          <div class="flex items-center gap-x-3 text-blue-100/70">
+            <span class="text-blue-400 text-xs">{{ feat.icon }}</span>
+            <span class="font-medium">{{ feat.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
